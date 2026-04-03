@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Content Factory · Ý tưởng dự án</title>
+  <style>
+    :root {
+      --bg: #0d0d14;
+      --surface: #16161f;
+      --card: #1c1c28;
+      --border: #2a2a3d;
+      --accent: #7c6af7;
+      --accent2: #e96df4;
+      --accent3: #38d9a9;
+      --accent4: #f9a825;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      background: radial-gradient(ellipse at 50% 0%, #2a1f5e 0%, transparent 65%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 60px 0; }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+    }
+
+    /* FLOW */
+    .flow {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      flex-wrap: wrap;
+      row-gap: 24px;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -14px;
+      top: 22px;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+    .flow-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 12px;
+    }
+    .flow-step h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .flow-step p { font-size: 0.78rem; color: var(--muted); }
+
+    /* CARDS GRID */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* TOPIC CARDS */
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: 0.2s;
+    }
+    .topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .topic-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .topic-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .topic-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .topic-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* API SECTION */
+    .api-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-row:last-child { border-bottom: none; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); }
+    .dot-yellow { background: var(--accent4); box-shadow: 0 0 8px var(--accent4); }
+    .dot-red { background: #f45c5c; box-shadow: 0 0 8px #f45c5c; }
+    .status-label { font-size: 0.9rem; font-weight: 600; flex: 1; }
+    .status-note { font-size: 0.8rem; color: var(--muted); }
+
+    /* TOOLS TABLE */
+    .tool-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tool-row:last-child { border-bottom: none; }
+    .tool-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .tool-name { font-size: 0.9rem; font-weight: 700; }
+    .tool-desc { font-size: 0.8rem; color: var(--muted); }
+    .tool-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+    .badge-free { background: rgba(56, 217, 169, 0.15); color: var(--accent3); }
+    .badge-api { background: rgba(124, 106, 247, 0.15); color: var(--accent); }
+    .badge-paid { background: rgba(249, 168, 37, 0.15); color: var(--accent4); }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* NOTEBOOKLM */
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .feature-list li::before {
+      content: '✦';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* SCHEDULE */
+    .schedule-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-acc { font-size: 0.9rem; font-weight: 700; min-width: 130px; }
+    .schedule-topic { color: var(--muted); font-size: 0.85rem; flex: 1; }
+    .schedule-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      background: rgba(124, 106, 247, 0.15);
+      color: var(--accent);
+    }
+
+    /* WARNING */
+    .warning {
+      background: rgba(249, 168, 37, 0.08);
+      border: 1px solid rgba(249, 168, 37, 0.3);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      color: var(--accent4);
+      margin-top: 20px;
+    }
+    .warning strong { display: block; margin-bottom: 4px; }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Colors per topic */
+    .c1 { background: rgba(124,106,247,0.12); color: #a89eff; }
+    .c2 { background: rgba(233,109,244,0.12); color: #f0a0f8; }
+    .c3 { background: rgba(56,217,169,0.12); color: #5fe8c0; }
+    .c4 { background: rgba(249,168,37,0.12); color: #ffc44d; }
+    .c5 { background: rgba(79,195,247,0.12); color: #72d4ff; }
+
+    .flow-icon.f1 { background: rgba(124,106,247,0.15); color: #a89eff; }
+    .flow-icon.f2 { background: rgba(56,217,169,0.15); color: #5fe8c0; }
+    .flow-icon.f3 { background: rgba(233,109,244,0.15); color: #f0a0f8; }
+    .flow-icon.f4 { background: rgba(249,168,37,0.15); color: #ffc44d; }
+    .flow-icon.f5 { background: rgba(79,195,247,0.15); color: #72d4ff; }
+
+    @media (max-width: 600px) {
+      .flow-step:not(:last-child)::after { display: none; }
+      .flow { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Brainstorm · Kế hoạch dự án</div>
+  <h1>TikTok Content Factory<br/>with NotebookLM</h1>
+  <p>Tự động hóa quy trình tạo video ngắn từ nội dung chất lượng.<br/>5 tài khoản · 5 chủ đề · 30 video/ngày.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Tài khoản TikTok</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Chủ đề</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Video/ngày/acc</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30</div>
+      <div class="stat-label">Video mỗi ngày</div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOW -->
+<div class="container">
+  <section>
+    <div class="section-title">Quy trình sản xuất</div>
+    <div class="section-sub">Từ thu thập nội dung → publish TikTok</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-icon f1">🔍</div>
+        <h3>Collect</h3>
+        <p>Thu thập nguồn: bài viết, PDF, link, Reddit, news</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon f2">🧠</div>
+        <h3>NotebookLM</h3>
+        <p>Upload source, tạo Video Overview hoặc Audio Overview</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon f3">✂️</div>
+        <h3>Edit</h3>
+        <p>Cắt ghép clip, thêm caption/sub, overlay text</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon f4">📅</div>
+        <h3>Schedule</h3>
+        <p>Lên lịch đăng theo khung giờ vàng từng acc</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-icon f5">📊</div>
+        <h3>Analyze</h3>
+        <p>Theo dõi view, like, follower để optimize topic</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- NOTEBOOKLM -->
+  <section>
+    <div class="section-title">NotebookLM là gì?</div>
+    <div class="section-sub">AI research tool của Google — miễn phí, mạnh, hỗ trợ 80 ngôn ngữ</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>Video Overview</h3>
+        <p>Upload tài liệu, slide, link → NotebookLM tạo video explainer tự động có AI voice, hình ảnh, quote. Ra mắt tháng 8/2025, hỗ trợ 80 ngôn ngữ. Có 2 mode: Brief &amp; Explainer.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎙️</div>
+        <h3>Audio Overview (Podcast)</h3>
+        <p>Tạo podcast AI 2 người thảo luận từ nội dung của bạn. Có thể "join" vào cuộc trò chuyện AI. Rất phù hợp để làm audio nền cho video.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Infographics &amp; Slide Deck</h3>
+        <p>Ra mắt 11/2025. Tạo infographic đẹp từ nội dung. Dùng làm thumbnail hoặc overlay trong video rất hiệu quả.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Sources đa dạng</h3>
+        <p>Upload PDF, Google Docs, link web, YouTube, text thô. Tổng hợp nhiều nguồn cùng lúc → tạo content đa chiều.</p>
+      </div>
+    </div>
+    <div class="warning">
+      <strong>Lưu ý khi dùng NotebookLM</strong>
+      Video Overview xuất ra dạng .mp4 nhưng thường dài 2-5 phút. Cần edit lại cắt ngắn xuống 30-90s cho TikTok. Có thể dùng CapCut hoặc tool AI khác để re-edit.
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 5 TOPICS -->
+  <section>
+    <div class="section-title">5 Chủ đề · 5 Tài khoản</div>
+    <div class="section-sub">Mỗi account tập trung 1 niche để thuật toán đẩy chính xác</div>
+    <div class="grid-5">
+
+      <div class="topic-card">
+        <span class="topic-tag c1">Acc #1</span>
+        <h3>💻 Fullstack Dev</h3>
+        <p>Tận dụng kiến thức có sẵn. Tips code, tools, career path.</p>
+        <div class="topic-examples">
+          <span class="chip">React tricks</span>
+          <span class="chip">System design</span>
+          <span class="chip">Dev tools</span>
+          <span class="chip">Job tips</span>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-tag c2">Acc #2</span>
+        <h3>🤖 AI & Công nghệ</h3>
+        <p>Xu hướng AI mới nhất, tool review, automation hacks.</p>
+        <div class="topic-examples">
+          <span class="chip">AI tools</span>
+          <span class="chip">Prompt tips</span>
+          <span class="chip">Automation</span>
+          <span class="chip">ChatGPT</span>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-tag c3">Acc #3</span>
+        <h3>💰 Tài chính & Làm giàu</h3>
+        <p>Tâm lý tiền bạc, đầu tư, passive income.</p>
+        <div class="topic-examples">
+          <span class="chip">Mindset giàu</span>
+          <span class="chip">Tiết kiệm</span>
+          <span class="chip">Đầu tư</span>
+          <span class="chip">Side hustle</span>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-tag c4">Acc #4</span>
+        <h3>🧠 Tâm lý & Growth</h3>
+        <p>Tâm lý học ứng dụng, self-improvement, habit building.</p>
+        <div class="topic-examples">
+          <span class="chip">Tâm lý học</span>
+          <span class="chip">Thói quen</span>
+          <span class="chip">Motivation</span>
+          <span class="chip">Mindfulness</span>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <span class="topic-tag c5">Acc #5</span>
+        <h3>🌍 Lifestyle & Cuộc sống</h3>
+        <p>Productivity, sức khỏe, work-life balance cho người trẻ.</p>
+        <div class="topic-examples">
+          <span class="chip">Productivity</span>
+          <span class="chip">Sức khỏe</span>
+          <span class="chip">Life hacks</span>
+          <span class="chip">Morning routine</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SCHEDULE -->
+  <section>
+    <div class="section-title">Lịch đăng mỗi ngày</div>
+    <div class="section-sub">30 video/ngày — 6 video/acc — chia đều khung giờ vàng</div>
+    <div class="api-box">
+      <div class="schedule-row">
+        <div class="schedule-acc">💻 Acc #1 · Dev</div>
+        <div class="schedule-topic">7am · 10am · 12pm · 3pm · 6pm · 9pm</div>
+        <div class="schedule-count">6 videos</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-acc">🤖 Acc #2 · AI</div>
+        <div class="schedule-topic">8am · 11am · 1pm · 4pm · 7pm · 10pm</div>
+        <div class="schedule-count">6 videos</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-acc">💰 Acc #3 · Finance</div>
+        <div class="schedule-topic">7am · 9am · 12pm · 3pm · 6pm · 9pm</div>
+        <div class="schedule-count">6 videos</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-acc">🧠 Acc #4 · Growth</div>
+        <div class="schedule-topic">6am · 9am · 12pm · 4pm · 7pm · 10pm</div>
+        <div class="schedule-count">6 videos</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-acc">🌍 Acc #5 · Life</div>
+        <div class="schedule-topic">7am · 10am · 1pm · 5pm · 8pm · 10pm</div>
+        <div class="schedule-count">6 videos</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TIKTOK API -->
+  <section>
+    <div class="section-title">TikTok Content Posting API</div>
+    <div class="section-sub">Có API chính thức — nhưng cần tuân thủ điều kiện</div>
+    <div class="api-box">
+      <div class="status-row">
+        <div class="dot dot-green"></div>
+        <div class="status-label">API chính thức tồn tại</div>
+        <div class="status-note">TikTok có Content Posting API — cho phép post video lên acc user</div>
+      </div>
+      <div class="status-row">
+        <div class="dot dot-yellow"></div>
+        <div class="status-label">Cần audit để public post</div>
+        <div class="status-note">Chưa audit → video chỉ hiển thị private. Cần submit app để được duyệt public</div>
+      </div>
+      <div class="status-row">
+        <div class="dot dot-yellow"></div>
+        <div class="status-label">Bắt buộc có user consent</div>
+        <div class="status-note">User phải authorize app trước khi post. Không được post ngầm</div>
+      </div>
+      <div class="status-row">
+        <div class="dot dot-green"></div>
+        <div class="status-label">Hỗ trợ Direct Post &amp; Draft</div>
+        <div class="status-note">Có thể post trực tiếp hoặc tạo draft để user review trước khi publish</div>
+      </div>
+      <div class="status-row">
+        <div class="dot dot-red"></div>
+        <div class="status-label">Không được auto-spam</div>
+        <div class="status-note">Vi phạm ToS nếu post hàng loạt không có user control thực sự</div>
+      </div>
+    </div>
+    <div class="warning">
+      <strong>Chiến lược an toàn</strong>
+      Dùng TikTok Studio hoặc CapCut để schedule thủ công. Hoặc dùng API ở chế độ Draft — user confirm từng post. Không nên full-auto 30 video/ngày qua API khi chưa có audit approval.
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TOOLS -->
+  <section>
+    <div class="section-title">Stack công cụ đề xuất</div>
+    <div class="section-sub">Toàn bộ flow có thể chạy với chi phí gần như 0đ</div>
+    <div class="api-box">
+      <div class="tool-row">
+        <div class="tool-icon">🧠</div>
+        <div>
+          <div class="tool-name">NotebookLM</div>
+          <div class="tool-desc">Tạo Video Overview & Audio từ sources</div>
+        </div>
+        <div class="tool-badge badge-free">Free</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon">✂️</div>
+        <div>
+          <div class="tool-name">CapCut / DaVinci Resolve</div>
+          <div class="tool-desc">Edit video, thêm caption, cắt ngắn xuống 60-90s</div>
+        </div>
+        <div class="tool-badge badge-free">Free</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon">📱</div>
+        <div>
+          <div class="tool-name">TikTok Studio</div>
+          <div class="tool-desc">Schedule post thủ công, analytics</div>
+        </div>
+        <div class="tool-badge badge-free">Free</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon">🔗</div>
+        <div>
+          <div class="tool-name">TikTok Content Posting API</div>
+          <div class="tool-desc">Auto-post với user consent, cần audit approval</div>
+        </div>
+        <div class="tool-badge badge-api">API</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon">🎵</div>
+        <div>
+          <div class="tool-name">ElevenLabs / TikTok TTS</div>
+          <div class="tool-desc">AI voiceover tiếng Việt cho video faceless</div>
+        </div>
+        <div class="tool-badge badge-paid">Freemium</div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-icon">🔍</div>
+        <div>
+          <div class="tool-name">Feedly / RSS + Perplexity</div>
+          <div class="tool-desc">Thu thập nguồn tin tức mới mỗi ngày theo topic</div>
+        </div>
+        <div class="tool-badge badge-free">Free</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- NEXT STEPS -->
+  <section>
+    <div class="section-title">Bước tiếp theo</div>
+    <div class="section-sub">Thứ tự ưu tiên để launch nhanh nhất</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">1️⃣</div>
+        <h3>Tạo 5 tài khoản TikTok</h3>
+        <p>Đặt username theo niche. Set up profile, bio, link chuẩn. Mỗi acc dùng email khác nhau.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">2️⃣</div>
+        <h3>Test NotebookLM workflow</h3>
+        <p>Chọn 1 topic → upload 3-5 sources → tạo Video Overview → edit bằng CapCut → post thủ công.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">3️⃣</div>
+        <h3>Scale sau 2 tuần</h3>
+        <p>Sau khi có data về topic nào hiệu quả → double down. Sau đó mới nghĩ tới tự động hóa qua API.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Built with 🤍 · TikTok Content Factory Brainstorm · 2026
+</footer>
+
+</body>
+</html>
